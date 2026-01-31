@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>FTP Manager</Name>
+    <Version>1.0.0</Version>
+    <Title>FTP Manager Installer</Title>
+    <Publisher>FTP Manager Team</Publisher>
+    <StartMenuDir>FTP Manager</StartMenuDir>
+    <TargetDir>@HomeDir@/FTPManager</TargetDir>
+    <AdminTargetDir>@ApplicationsDir@/FTPManager</AdminTargetDir>
+    <RemoteRepositories>
+        <Repository>
+            <Url>https://updates.ftpmanager.com/repository</Url>
+            <Enabled>1</Enabled>
+            <DisplayName>FTP Manager Updates</DisplayName>
+        </Repository>
+    </RemoteRepositories>
+    <MaintenanceToolName>FTPManagerMaintenanceTool</MaintenanceToolName>
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    <AllowSpaceInPath>true</AllowSpaceInPath>
+    <InstallActionColumnVisible>false</InstallActionColumnVisible>
+    <WizardStyle>Modern</WizardStyle>
+    <StyleSheet>installer-style.qss</StyleSheet>
+    <TitleColor>#1D1D1F</TitleColor>
+    <ControlScript>controller.qs</ControlScript>
+</Installer>

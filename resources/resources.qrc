@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>frontend/index.html</file>
+        <file>frontend/qwebchannel.js</file>
+        <file>frontend/assets/index.js</file>
+        <file>frontend/assets/index.css</file>
+        <file>frontend/assets/vue.js</file>
+        <file>icons/app-icon.png</file>
+        <file>icons/folder.svg</file>
+        <file>icons/file.svg</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,94 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "windows-debug",
+            "displayName": "Windows Debug",
+            "description": "Windows Debug build with Qt6",
+            "generator": "Visual Studio 17 2022",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "E:/DevelopmentTool/Qt/6.10.2/msvc2022_64",
+                "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "VCPKG_TARGET_TRIPLET": "x64-windows"
+            },
+            "environment": {
+                "PATH": "E:/DevelopmentTool/Qt/6.10.2/msvc2022_64/bin;$penv{PATH}"
+            }
+        },
+        {
+            "name": "macos-debug",
+            "displayName": "macOS Debug",
+            "description": "macOS Debug build with Qt6",
+            "generator": "Xcode",
+            "binaryDir": "${sourceDir}/build-macos",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            },
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.7.2/macos",
+                "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64"
+            }
+        },
+        {
+            "name": "macos-release",
+            "displayName": "macOS Release",
+            "description": "macOS Release build with Qt6",
+            "generator": "Xcode",
+            "binaryDir": "${sourceDir}/build-macos",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            },
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.7.2/macos",
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "windows-debug-build",
+            "displayName": "Debug Build",
+            "configurePreset": "windows-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "windows-release-build",
+            "displayName": "Release Build",
+            "configurePreset": "windows-debug",
+            "configuration": "Release"
+        },
+        {
+            "name": "macos-debug-build",
+            "displayName": "macOS Debug Build",
+            "configurePreset": "macos-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "macos-release-build",
+            "displayName": "macOS Release Build",
+            "configurePreset": "macos-release",
+            "configuration": "Release"
+        }
+    ],
+    "packagePresets": [
+        {
+            "name": "macos-dmg",
+            "displayName": "macOS DMG Package",
+            "configurePreset": "macos-release",
+            "generators": ["DragNDrop"]
+        },
+        {
+            "name": "windows-installer",
+            "displayName": "Windows NSIS Installer",
+            "configurePreset": "windows-debug",
+            "generators": ["NSIS"]
+        }
+    ]
+}

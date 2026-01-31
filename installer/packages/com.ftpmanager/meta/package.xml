@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>FTP Manager</DisplayName>
+    <Description>跨平台 FTP 文件管理器，支持同时连接两个 FTP 服务器</Description>
+    <Version>1.0.0</Version>
+    <ReleaseDate>2024-01-01</ReleaseDate>
+    <Name>com.ftpmanager.app</Name>
+    <Licenses>
+        <License name="MIT License" file="license.txt"/>
+    </Licenses>
+    <Script>installscript.qs</Script>
+    <UpdateText>初始版本发布</UpdateText>
+    <Default>true</Default>
+    <ForcedInstallation>true</ForcedInstallation>
+    <Essential>true</Essential>
+</Package>
